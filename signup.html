@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Data Whispers - Create Account</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1173d4",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              display: ["Inter"],
+            },
+            borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+          },
+        },
+      };
+    </script>
+    <script>
+      document.getElementById('signup-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = {
+        fullName: document.getElementById('full-name').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+    };
+    const response = await fetch('http://localhost:5000/api/signup', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data),
+    });
+    const result = await response.json();
+    alert(result.message || result.error);
+});
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+      .criteria-item.met .icon {
+        color: #10b981;}
+      .criteria-item.met .text {
+        color: #10b981;}
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-gray-900 dark:text-white">
+<div class="flex h-screen w-full items-center justify-center p-4">
+<div class="flex w-full max-w-lg flex-col items-center">
+<header class="mb-8 flex flex-col items-center text-center">
+<div class="mb-4 flex items-center gap-3">
+<div class="text-primary h-8 w-8">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 4C25.7818 14.2173 33.7827 22.2182 44 24C33.7827 25.7818 25.7818 33.7827 24 44C22.2182 33.7827 14.2173 25.7818 4 24C14.2173 22.2182 22.2182 14.2173 24 4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+              Data Whispers
+            </h1>
+</div>
+<h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200">
+            Create your account
+          </h2>
+<p class="text-gray-600 dark:text-gray-400 mt-2">
+            Join us to revolutionize your loan management.
+          </p>
+</header>
+<div class="w-full rounded-lg bg-white dark:bg-background-dark shadow-lg border border-gray-200 dark:border-gray-700 p-8">
+<form class="space-y-6">
+<div>
+<label class="sr-only" for="full-name">Full Name</label>
+<input class="form-input w-full rounded-lg border-gray-300 bg-gray-50 p-4 text-base text-gray-900 placeholder-gray-500 focus:border-primary focus:ring-primary dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400" id="full-name" placeholder="Full Name" type="text"/>
+</div>
+<div>
+<label class="sr-only" for="email">Email Address</label>
+<input class="form-input w-full rounded-lg border-gray-300 bg-gray-50 p-4 text-base text-gray-900 placeholder-gray-500 focus:border-primary focus:ring-primary dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400" id="email" placeholder="Email Address" type="email"/>
+</div>
+<div class="relative">
+<label class="sr-only" for="password">Password</label>
+<input class="form-input w-full rounded-lg border-gray-300 bg-gray-50 p-4 text-base text-gray-900 placeholder-gray-500 focus:border-primary focus:ring-primary dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 pr-12" id="password" placeholder="Password" type="password" value="Test@123"/>
+<button class="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" onclick="togglePasswordVisibility('password', this)" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<div class="mt-4 space-y-2">
+<div class="criteria-item flex items-center text-sm text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined icon text-gray-400 dark:text-gray-500 mr-2">check_circle</span>
+<span class="text">Minimum 8 characters</span>
+</div>
+<div class="criteria-item met flex items-center text-sm">
+<span class="material-symbols-outlined icon mr-2">check_circle</span>
+<span class="text">At least one uppercase letter</span>
+</div>
+<div class="criteria-item met flex items-center text-sm">
+<span class="material-symbols-outlined icon mr-2">check_circle</span>
+<span class="text">At least one number</span>
+</div>
+</div>
+<div class="relative">
+<label class="sr-only" for="confirm-password">Confirm Password</label>
+<input class="form-input w-full rounded-lg border-gray-300 bg-gray-50 p-4 text-base text-gray-900 placeholder-gray-500 focus:border-primary focus:ring-primary dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 pr-12" id="confirm-password" placeholder="Confirm Password" type="password"/>
+<button class="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" onclick="togglePasswordVisibility('confirm-password', this)" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<input class="form-checkbox h-4 w-4 rounded text-primary focus:ring-primary" id="remember-me" name="remember-me" type="checkbox"/>
+<label class="ml-2 flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400" for="remember-me">
+<span class="material-symbols-outlined text-base leading-none">person</span>
+<span>Remember me</span>
+</label>
+</div>
+</div>
+<button class="w-full rounded-lg bg-primary py-3 text-base font-bold text-white transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-background-dark" type="submit">
+              Create Account
+            </button>
+</form>
+<div class="mt-6 flex items-center justify-between">
+<hr class="w-full border-gray-300 dark:border-gray-600"/>
+<span class="px-3 text-sm text-gray-500 dark:text-gray-400">OR</span>
+<hr class="w-full border-gray-300 dark:border-gray-600"/>
+</div>
+<div class="mt-6 space-y-4">
+<button class="flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-4 py-3 text-base font-medium text-gray-700 transition-colors hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700 dark:focus:ring-offset-background-dark">
+<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21.9999 12.227C21.9999 11.231 21.9149 10.281 21.7549 9.368H12.2189V14.734H17.7539C17.5149 16.326 16.6669 17.684 15.3989 18.583V21.603H19.0669C20.8939 19.923 21.9999 17.228 21.9999 13.921C21.9999 13.375 21.9999 12.798 21.9999 12.227Z" fill="#4285F4"></path>
+<path d="M12.2189 22.0004C14.7369 22.0004 16.8629 21.1804 18.4559 19.8274L15.3989 17.5834C14.5499 18.1504 13.4849 18.4904 12.2189 18.4904C9.75488 18.4904 7.69788 16.8924 6.94788 14.6734H3.19788V17.7714C4.78988 20.2604 8.23988 22.0004 12.2189 22.0004Z" fill="#34A853"></path>
+<path d="M6.94777 14.6732C6.72277 14.0412 6.59277 13.3592 6.59277 12.6592C6.59277 11.9592 6.72277 11.2772 6.94777 10.6452V7.54724H3.19777C2.45777 9.02024 1.99977 10.7702 1.99977 12.6592C1.99977 14.5482 2.45777 16.2982 3.19777 17.7712L6.94777 14.6732Z" fill="#FBBC05"></path>
+<path d="M12.2189 6.82812C13.5659 6.82812 14.8259 7.30312 15.7679 8.19212L18.5279 5.43212C16.8559 3.90512 14.7369 3.00012 12.2189 3.00012C8.23988 3.00012 4.78988 4.74012 3.19788 7.22912L6.94788 10.3271C7.69788 8.10812 9.75488 6.51012 12.2189 6.82812" fill="#EA4335"></path>
+</svg>
+<span>Sign up with Google</span>
+</button>
+<button class="flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-4 py-3 text-base font-medium text-gray-700 transition-colors hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700 dark:focus:ring-offset-background-dark">
+<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.4 22.5H2.6V13.7H11.4V22.5Z" fill="#F25022"></path>
+<path d="M22.4 22.5H13.6V13.7H22.4V22.5Z" fill="#7FBA00"></path>
+<path d="M11.4 11.5H2.6V2.7H11.4V11.5Z" fill="#00A4EF"></path>
+<path d="M22.4 11.5H13.6V2.7H22.4V11.5Z" fill="#FFB900"></path>
+</svg>
+<span>Sign up with Microsoft</span>
+</button>
+</div>
+<p class="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
+            By creating an account, you agree to our
+            <a class="font-medium text-primary hover:underline" href="#">Terms of Service</a> and
+            <a class="font-medium text-primary hover:underline" href="#">Privacy Policy</a>.
+          </p>
+<p class="mt-4 text-center text-sm text-gray-600 dark:text-gray-400">
+            Already have an account?
+            <a class="font-medium text-primary hover:underline" href="#">Sign In</a>
+</p>
+</div>
+</div>
+</div>
+<script>
+    function togglePasswordVisibility(fieldId, button) {
+      const passwordInput = document.getElementById(fieldId);
+      const icon = button.querySelector('.material-symbols-outlined');
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        passwordInput.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+  </script>
+</body></html>
